@@ -1,0 +1,55 @@
+import React, { useRef } from "react";
+import { categories } from "../../assets/assets";
+import "./ExploreMenu.css";
+
+const ExploreMenu = () => {
+  const menuRef = useRef(null);
+
+  const scroll = (direction) => {
+    if (menuRef.current) {
+      menuRef.current.scrollBy({
+        left: direction === "left" ? -200 : 200,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <div className="explore-menu position-relative">
+      <h1 className="d-flex justify-content-between align-items-center">
+        Explore our menu
+        <div className="d-flex">
+          <i
+            className="bi bi-arrow-left-circle scroll-icon"
+            onClick={() => scroll("left")}
+          ></i>
+          <i
+            className="bi bi-arrow-right-circle scroll-icon"
+            onClick={() => scroll("right")}
+          ></i>
+        </div>
+      </h1>
+      <p>Explore curated dishes from top categories</p>
+      <div
+        className="d-flex justify-content-between gap-4 overflow-auto explore-menu-list"
+        ref={menuRef}
+      >
+        {categories.map((item, index) => (
+          <div className="text-center explore-menu-list-item" key={index}>
+            <img
+              src={item.icon}
+              alt={item.category}
+              className="rounded-circle"
+              width={128}
+              height={128}
+            />
+            <p className="mt-2 fw-bold">{item.category}</p>
+          </div>
+        ))}
+      </div>
+      <hr />
+    </div>
+  );
+};
+
+export default ExploreMenu;
