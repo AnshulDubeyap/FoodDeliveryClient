@@ -3,14 +3,15 @@ import React from "react";
 const Menubar = ({ toggleSidebar }) => {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-      <div className="container-fluid">
+      <div className="container-fluid d-flex align-items-center">
         <button
-          className="btn btn-primary"
+          className="btn btn-primary me-3"
           id="sidebarToggle"
           onClick={toggleSidebar}
         >
-          <i class="bi bi-list"></i>
+          <i className="bi bi-list"></i>
         </button>
+
         <button
           className="navbar-toggler"
           type="button"
@@ -22,10 +23,14 @@ const Menubar = ({ toggleSidebar }) => {
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav ms-auto mt-2 mt-lg-0">
-            <li className="nav-item active">
-              <a className="nav-link" href="#!">
+
+        <div
+          className="collapse navbar-collapse justify-content-end"
+          id="navbarSupportedContent"
+        >
+          <ul className="navbar-nav mb-2 mb-lg-0">
+            <li className="nav-item">
+              <a className="nav-link active" href="#!">
                 Home
               </a>
             </li>
@@ -41,26 +46,33 @@ const Menubar = ({ toggleSidebar }) => {
                 href="#"
                 role="button"
                 data-bs-toggle="dropdown"
-                aria-haspopup="true"
                 aria-expanded="false"
               >
                 Dropdown
               </a>
-              <div
+              <ul
                 className="dropdown-menu dropdown-menu-end"
                 aria-labelledby="navbarDropdown"
               >
-                <a className="dropdown-item" href="#!">
-                  Action
-                </a>
-                <a className="dropdown-item" href="#!">
-                  Another action
-                </a>
-                <div className="dropdown-divider"></div>
-                <a className="dropdown-item" href="#!">
-                  Something else here
-                </a>
-              </div>
+                <li>
+                  <a className="dropdown-item" href="#!">
+                    Action
+                  </a>
+                </li>
+                <li>
+                  <a className="dropdown-item" href="#!">
+                    Another action
+                  </a>
+                </li>
+                <li>
+                  <hr className="dropdown-divider" />
+                </li>
+                <li>
+                  <a className="dropdown-item" href="#!">
+                    Something else here
+                  </a>
+                </li>
+              </ul>
             </li>
           </ul>
         </div>

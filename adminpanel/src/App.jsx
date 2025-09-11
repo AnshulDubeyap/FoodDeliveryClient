@@ -1,4 +1,5 @@
 import React from "react";
+import { ToastContainer, toast } from "react-toastify";
 import { Routes, Route } from "react-router-dom";
 import { useState } from "react";
 import Menubar from "./components/Menubar/Menubar";
@@ -17,12 +18,13 @@ const App = () => {
 
       <div id="page-content-wrapper">
         <Menubar toggleSidebar={toggleSidebar} />
+        <ToastContainer />
 
         <div className="container-fluid">
           <Routes>
             <Route path="/orders" element={<Orders />} />
             <Route path="/add" element={<AddFood />} />
-            <Route path="/" element={<ListFood />} />
+            <Route path="/list" element={<ListFood />} />
           </Routes>
         </div>
       </div>
