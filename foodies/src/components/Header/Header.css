@@ -1,0 +1,16 @@
+.header-banner {
+  display: flex;
+  background-image: url("../../assets/foodbanner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optional: softer button hover */
+.btn-outline-primary:hover {
+  background-color: #ff6347;
+  border-color: #ff6347;
+  color: #fff;
+}

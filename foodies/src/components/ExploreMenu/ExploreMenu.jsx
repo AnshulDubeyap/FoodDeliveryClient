@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { categories } from "../../assets/assets";
 import "./ExploreMenu.css";
 
-const ExploreMenu = () => {
+const ExploreMenu = ({ setCategory, category }) => {
   const menuRef = useRef(null);
 
   const scroll = (direction) => {
@@ -14,39 +14,82 @@ const ExploreMenu = () => {
     }
   };
 
+  const handleCategoryClick = (selectedCategory) => {
+    setCategory((prev) =>
+      prev === selectedCategory ? "All" : selectedCategory
+    );
+  };
+
+  if (categories.length === 0) {
+    return (
+      <div className="explore-menu container py-4">
+        <h2 className="m-0 mb-3">Explore our menu</h2>
+        <p className="text-muted">No categories available.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="explore-menu position-relative">
-      <h1 className="d-flex justify-content-between align-items-center">
-        Explore our menu
-        <div className="d-flex">
+    <div className="explore-menu container py-4">
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h2 className="m-0">Explore our menu</h2>
+        <div>
           <i
-            className="bi bi-arrow-left-circle scroll-icon"
+            className="bi bi-arrow-left-circle scroll-icon me-2"
             onClick={() => scroll("left")}
+            role="button"
+            tabIndex={0}
+            aria-label="Scroll left"
+            onKeyDown={(e) => e.key === "Enter" && scroll("left")}
           ></i>
           <i
             className="bi bi-arrow-right-circle scroll-icon"
             onClick={() => scroll("right")}
+            role="button"
+            tabIndex={0}
+            aria-label="Scroll right"
+            onKeyDown={(e) => e.key === "Enter" && scroll("right")}
           ></i>
         </div>
-      </h1>
-      <p>Explore curated dishes from top categories</p>
+      </div>
+
+      <p className="text-muted mb-4">Discover dishes from popular categories</p>
+
       <div
-        className="d-flex justify-content-between gap-4 overflow-auto explore-menu-list"
+        className="explore-menu-list d-flex justify-content-around gap-4"
         ref={menuRef}
+        role="list"
+        aria-label="Category menu"
       >
-        {categories.map((item, index) => (
-          <div className="text-center explore-menu-list-item" key={index}>
+        {categories.map((item) => (
+          <div
+            className="explore-menu-list-item text-center"
+            key={item.category}
+            role="button"
+            tabIndex={0}
+            aria-label={`Select ${item.category} category`}
+            aria-pressed={category === item.category}
+            onClick={() => handleCategoryClick(item.category)}
+            onKeyDown={(e) =>
+              e.key === "Enter" && handleCategoryClick(item.category)
+            }
+          >
             <img
               src={item.icon}
-              alt={item.category}
-              className="rounded-circle"
-              width={128}
-              height={128}
+              alt={`${item.category} icon`}
+              className={
+                category === item.category
+                  ? "rounded-circle active"
+                  : "rounded-circle"
+              }
+              width={100}
+              height={100}
             />
-            <p className="mt-2 fw-bold">{item.category}</p>
+            <p className="mt-2">{item.category}</p>
           </div>
         ))}
       </div>
+
       <hr />
     </div>
   );

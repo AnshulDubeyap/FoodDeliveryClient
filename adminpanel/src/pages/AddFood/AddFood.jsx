@@ -62,7 +62,9 @@ const AddFood = () => {
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="name" className="form-label">Cuisine Name</label>
+                  <label htmlFor="name" className="form-label">
+                    Cuisine Name
+                  </label>
                   <input
                     type="text"
                     className="form-control"
@@ -76,7 +78,9 @@ const AddFood = () => {
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="description" className="form-label">Description</label>
+                  <label htmlFor="description" className="form-label">
+                    Description
+                  </label>
                   <textarea
                     className="form-control"
                     id="description"
@@ -90,7 +94,9 @@ const AddFood = () => {
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="category" className="form-label">Category</label>
+                  <label htmlFor="category" className="form-label">
+                    Category
+                  </label>
                   <select
                     className="form-select"
                     id="category"
@@ -99,27 +105,29 @@ const AddFood = () => {
                     value={data.category}
                     onChange={onChangeHandler}
                   >
-                    <option value="Biryani">Biryani</option>
-                    <option value="Pizza">Pizza</option>
-                    <option value="South Indian">South Indian</option>
-                    <option value="Cake">Cake</option>
-                    <option value="Burger">Burger</option>
-                    <option value="Rolls">Rolls</option>
-                    <option value="North Indian">North Indian</option>
-                    <option value="Chinese">Chinese</option>
-                    <option value="Korean">Korean</option>
-                    <option value="Pure Veg">Pure Veg</option>
-                    <option value="Ice Cream">Ice Cream</option>
-                    <option value="Kebab">Kebab</option>
-                    <option value="Beverages">Beverages</option>
-                    <option value="Salad">Salad</option>
-                    <option value="Italian">Italian</option>
-                    <option value="Japanese">Japanese</option>
+                    <option value="biryani">Biryani</option>
+                    <option value="pizza">Pizza</option>
+                    <option value="southIndian">South Indian</option>
+                    <option value="cake">Cake</option>
+                    <option value="burger">Burger</option>
+                    <option value="roll">Rolls</option>
+                    <option value="northIndian">North Indian</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="korean">Korean</option>
+                    <option value="pureVeg">Pure Veg</option>
+                    <option value="iceCream">Ice Cream</option>
+                    <option value="kebab">Kebab</option>
+                    <option value="beverages">Beverages</option>
+                    <option value="salad">Salad</option>
+                    <option value="italian">Italian</option>
+                    <option value="japanese">Japanese</option>
                   </select>
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="price" className="form-label">Price (₹)</label>
+                  <label htmlFor="price" className="form-label">
+                    Price (₹)
+                  </label>
                   <input
                     type="number"
                     className="form-control"
@@ -136,7 +144,6 @@ const AddFood = () => {
                   Add Cuisine
                 </button>
               </form>
-
             </div>
           </div>
         </div>

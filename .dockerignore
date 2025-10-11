@@ -1,0 +1,76 @@
+# Node.js dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+
+# IDE and editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Version control
+.git/
+.gitignore
+.svn/
+.hg/
+
+# Logs and debug files
+*.log
+debug/
+
+# Test and coverage artifacts
+test/
+tests/
+.pytest_cache/
+.coverage
+
+# Python cache (for completeness, even if not present)
+__pycache__/
+*.pyc
+*.pyo
+
+# Go build/test cache (for completeness)
+/vendor/
+*.test
+.go-cache/
+
+# Java build outputs (for completeness)
+target/
+*.class
+.gradle/
+
+# Environment and secrets
+.env*
+*.env
+*.pem
+*.key
+*.crt
+config.local.*
+*.local.yml
+
+# Documentation and markdown
+README*
+*.md
+docs/
+
+# Temporary and local files
+tmp/
+temp/
+*.tmp
+.local/
+local/
+
+# Docker files (if not needed in build context)
+Dockerfile*
+docker-compose*
+
+# Project-specific: skip lock files as per instructions
+# (package-lock.json is intentionally NOT ignored)
+
+# Exclude adminpanel and foodies node_modules specifically (redundant with above, but explicit)
+adminpanel/node_modules/
+foodies/node_modules/

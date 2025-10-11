@@ -1,40 +1,51 @@
-.explore-menu-list::--webkit-scrollbar {
+/* Hide scrollbar */
+.explore-menu-list {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.explore-menu-list::-webkit-scrollbar {
   display: none;
 }
 
-.explore-menu-list {
-  scrollbar-width: none;
+/* Items */
+.explore-menu-list-item {
+  flex-shrink: 0;
 }
-
 .explore-menu-list-item img {
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  object-fit: cover;
 }
-
+.explore-menu-list-item:hover img {
+  transform: scale(1.02);
+}
 .explore-menu-list-item .active {
-  border: 5px solid tomato;
-  padding: 2px;
+  box-shadow: 0 0 0 2px #ff6347;
 }
-
 .explore-menu-list-item p {
-  color: #747474;
-  cursor: pointer;
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0;
+}
+.explore-menu-list-item:hover p {
+  color: #ff6347;
 }
 
+/* Scroll buttons */
 .scroll-icon {
-  cursor: pointer;
   font-size: 24px;
   margin-left: 10px;
-  color: #747474;
-  transition: color 0.2s;
+  cursor: pointer;
+  color: #888;
 }
-
 .scroll-icon:hover {
-  color: tomato;
+  color: #ff6347;
 }
 
+/* Divider */
 .explore-menu hr {
-  margin: 10px 0;
-  height: 2px;
-  background-color: #e2e2e2;
   border: none;
+  border-top: 1px solid #ddd;
+  margin-top: 20px;
 }

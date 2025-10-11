@@ -1,5 +1,6 @@
-import logo from "./logo.jpg";
+import logo from "./logo.png";
 import parcel from "./parcel.jpg";
 import upload from "./upload.png";
+import delivery from "./delivery.jpg";
 
-export const assets = [logo, parcel, upload];
+export const assets = [logo, parcel, upload, delivery];

@@ -4,11 +4,13 @@ import ExploreMenu from "../../components/ExploreMenu/ExploreMenu";
 import FoodDisplay from "../../components/FoodDisplay/FoodDisplay";
 
 const Home = () => {
+  // creating state for filtered food
+  const [category, setCategory] = React.useState("All");
   return (
     <main className="container">
       <Header />
-      <ExploreMenu />
-      <FoodDisplay />
+      <ExploreMenu setCategory={setCategory} category={category} />
+      <FoodDisplay category={category} search={""} />
     </main>
   );
 };

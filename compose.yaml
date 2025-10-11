@@ -1,0 +1,28 @@
+services:
+  js-adminpanel:
+    build:
+      context: ./adminpanel
+      dockerfile: ../adminpanelDockerfile
+    restart: unless-stopped
+    init: true
+    ports:
+      - "4173:4173"  # Vite preview server for adminpanel
+    # env_file: ./adminpanel/.env  # Uncomment if .env file exists
+    networks:
+      - appnet
+
+  js-foodies:
+    build:
+      context: ./foodies
+      dockerfile: ../foodiesDockerfile
+    restart: unless-stopped
+    init: true
+    ports:
+      - "4174:4173"  # Vite preview server for foodies (mapped to 4174 to avoid port clash)
+    # env_file: ./foodies/.env  # Uncomment if .env file exists
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
